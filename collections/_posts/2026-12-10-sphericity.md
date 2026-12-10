@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Why sphericity is important in RM-ANOVA
-date: 2026-09-12
+date: 2026-12-10
 summary: Why is it even called sphericity?
 categories: statistics longitudinal anova
 ---
@@ -42,7 +42,7 @@ $$
 \end{array}
 $$
 
-From this setup, an $F$ statistic is calculated as the ratio of Mean Square Between (MSB) to Mean Square Within (MSW) as a means of expressing the variance between groups (timepoints) relative to the variance within each person. If you're familiar with ANOVA, this makes sense—by creating a "person" factor and a "time" factor, we answer the questions: "Do person means differ overall?" and "Do timepoint means differ overall?"
+From this setup, an $F$ statistic is calculated as the ratio of Mean Square Time ($MS_{Time}$) to Mean Square Time x Person ($MS_{Time \cdot Person}$) as a means of expressing the variance between groups (timepoints) relative to the variance within each person. If you're familiar with ANOVA, this makes sense—by creating a "person" factor and a "time" factor, we answer the questions: "Do person means differ overall?" and "Do timepoint means differ overall?"
 
 Less clear is how sphericity then comes into play. It is clear that our setup violates the independence of cases typically assumed in the general linear model, as one of our factors literally represents the same individual across levels of the other. But how does incorporating the sphericity assumption help skirt the independence assumption? I found a [lovely article](https://www.tqmp.org/RegularArticles/vol12-2/p114/p114.pdf) by David M. Lane at Rice University which laid it out in terms of linear algebra.
 
@@ -56,19 +56,92 @@ For any set of conditions $k$ we have $k-1$ orthogonal contrasts whose individua
 
 ### Matrix algebra
 
-For a raw data matrix $X$, linear contrasts can be calculated as $L=XC$ where $C$ is a $k \cdot (k-1)$ matrix with contrast coefficients as columns. $L$ will be a $N \cdot (k-1)$ matrix representing the observed contrast scores for each individual. In calculating the $F$ test for each contrast, the numerator consists of the mean squares for that contrast and the denominator consists of a pooled mean square error. The numerator, $MS_c$, is calculated as $N \cdot m_c$ where $m_c$ is the mean for all participants on that contrast. The denominator, $MS_e$, is calculated as the mean of the variances of all contrasts.
+For a raw data matrix $X$, linear contrasts can be calculated as $L=XC$ where $C$ is a $k \cdot (k-1)$ matrix with orthonormalized contrast coefficients as columns. They need to be orthonormalized in order to ensure that contrasts comparisons are on the same scale. $L$ will be a $N \cdot (k-1)$ matrix representing the observed contrast scores for each individual. In calculating the $F$ test for each contrast, the numerator consists of the mean squares for that contrast and the denominator consists of a pooled mean square error. The numerator, $MS_c$, is calculated as $N \cdot m_c^2$ where $m_c$ is the mean for all participants on that contrast. The denominator, $MS_e$, is calculated as the mean of the variances of all contrasts.
 
-Thus, two assumptions are evoked. To have the property hold that the $F$ for the omnibus test will equal the average of all contrast $F$ tests (and to ensure that the calculation of $MS_e$ is valid), it necessitates the assumption that each mean square error is estimating the same population variance. If the population variance for each contrast was different, the calculation for the denominator wouldn't be valid. Furthermore, the assumption is necessitated that the contrasts have correlation of $0$. This is because the degrees of freedom are added in both the numerator and denominator, which only makes sense if the contrasts each provide an independent estimate. 
+Thus, two assumptions are evoked. First, the error term for each orthogonal contrast must estimate the same population variance. Otherwise, pooling the contrast-specific error variances into a single term $MS_{Time \cdot Person}$ would not be justified. Second, the orthogonal contrasts must be uncorrelated. This allows the $k-1$ contrast components to contribute independent pieces of information to the omnibus test. Also, this is because the degrees of freedom are added in both the numerator and denominator, which only makes sense if the contrasts each provide an independent estimate.  Together, these conditions imply that the covariance matrix of the orthonormal contrasts is proportional to the identity matrix.
 
 So, once we have the observed contrast matrix $L$, the covariance matrix between contrasts can be given by $\Sigma^*=C'\Sigma C$ where $\Sigma$ is the data covariance matrix. 
 
-We know our assumptions hold if $\Sigma^*$ has equal values on the principal diagonal and $0$ on the off-diagonal. This occurs when our data covariance matrix $\Sigma$ has equality between all off-diagonal elements and equality between elements on the principal diagonal. This corresponds exactly to our assumption of sphericity.
+We know our assumptions hold if $\Sigma^*$ has equal values on the principal diagonal and $0$ on the off-diagonal, because the diagonal elements are the variances of the individual orthonormal contrasts and the off-diagonals are the covariances. This is exactly the assumption of sphericity, and occurs when $\Sigma^*$ is proportional to the identity matrix. In addition, we can see where compound symmetry comes from. When our original data covariance matrix $\Sigma$ has equality between all off-diagonal elements and equality between elements on the principal diagonal, this is compound symmetry, and implies $\Sigma^* \propto \mathbf{I}$. Thus, compound symmetry is sufficient for sphericity, although sphericity does not require compound symmetry.
 
-### An additional perspective
+We can even see where the term "sphericity" comes from, although I don't understand it much. $\mathbf{C}$ is a $k \cdot (k-1)$ matrix that projects our data covariance matrix into the $k-1$-dimensional contrast space. When this resulting projection $\Sigma^*$ is geometrically spherical, it has equal elements on the diagonal and $0$ on the off-diagonal.
 
-Talk about how MDK treats/explains sphericity
+### A quick example
 
+Say we have population data:
+
+$$
+\begin{array}{c|ccc}
+  ID & Time_1 & Time_2 & Time_3 \\
+  1 & 1 & 3 & 4 \\
+  2 & 3 & 5 & 6 \\
+  3 & 1 & 2 & 2 \\
+  4 & 2 & 2 & 3
+\end{array}
+$$
+
+Importantly, the variance of the differences is not equal. For instance, $Var(T_2-T_1)=.91$, while $Var(T_3-T_2)=.25$. The covariance matrix for these data is:
+
+$$
+\begin{array}{c|ccc}
+ & Time_1 & Time_2 & Time_3 \\
+Time_1 & 0.9167 & 1.0000 & 1.2500 \\
+Time_2 & 1.0000 & 2.0000 & 2.3333 \\
+Time_3 & 1.2500 & 2.3333 & 2.9167
+\end{array}
+$$
+
+Our orthonormalized contrasts are 
+
+$$\Psi_1 = \left(\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}, 0\right)$$
+
+$$\Psi_2 = \left(-\frac{1}{\sqrt{6}}, -\frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}\right)$$
+
+By performing the operation $\Sigma^*=C'\Sigma C$ where $\Sigma$, we obtain:
+
+$$ \Sigma^*=
+\begin{array}{cc}
+0.4583 & -0.3127 \\
+-0.3127 & 0.3750
+\end{array}
+$$
+
+So, because this matrix does not have 0s on the off-diagonal and equality on the diagonal, the assumption of sphericity is not met. This is as expected, as the original population data did not satisfy equality of variances of differences. On the other hand, if our original data matrix changed to:
+
+$$
+\begin{array}{c|ccc}
+  ID & Time_1 & Time_2 & Time_3 \\
+  1 & 4 & 5 & 6 \\
+  2 & 4 & 3 & 4 \\
+  3 & 2 & 5 & 4 \\
+  4 & 2 & 3 & 6
+\end{array}
+$$
+
+The variances of the differences are now equal. We could calculate the new covariance matrix:
+
+$$
+\begin{array}{c|ccc}
+ & Time_1 & Time_2 & Time_3 \\
+Time_1 & 1.333333 & .0000 & .0000 \\
+Time_2 & .0000 & 1.333333 & .0000 \\
+Time_3 & .0000 & .0000 & 1.333333
+\end{array}
+$$
+
+And calculate the new  $\Sigma^*$:
+
+$$ \Sigma^*=
+\begin{array}{cc}
+1.333333 & .0000 \\
+.0000 & 1.333333
+\end{array}
+$$
+
+This example isn't very exciting, because the covariances over time are $0$. However, it illustrates how equal variances in the differences will result in a $\Sigma^*$ matrix proportional to the identity matrix. Thus, sphericity is met. Because of sphericity, we can calculate one pooled value for $MS_{Time \cdot Person}$ which goes in the denominator of the F statistic.
 
 ### Conclusion
 
-The omnibus F test in RM-ANOVA is built by combining $k-1$ independent one-degree-of-freedom contrast tests. That combination is only mathematically valid if every contrast estimates the same error variance. Sphericity is the condition that guarantees this.
+The omnibus F test in RM-ANOVA is built by combining $k-1$ independent one-degree-of-freedom contrast tests. That combination is only mathematically valid if every contrast estimates the same error variance. Sphericity is the condition that guarantees this. Hopefully, this post help you understand why, mathematically, sphericity is important. 
+
+![violet.png](/images/sphericity/violet.png)
