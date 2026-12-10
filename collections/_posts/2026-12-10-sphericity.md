@@ -144,4 +144,4 @@ This example isn't very exciting, because the covariances over time are $0$. How
 
 The omnibus F test in RM-ANOVA is built by combining $k-1$ independent one-degree-of-freedom contrast tests. That combination is only mathematically valid if every contrast estimates the same error variance. Sphericity is the condition that guarantees this. Hopefully, this post help you understand why, mathematically, sphericity is important. 
 
-![violet.png](/images/sphericity/violet.png)
+![violet.png](/images/posts/sphericity/violet.png)
