@@ -62,9 +62,9 @@ Thus, two assumptions are evoked. First, the error term for each orthogonal cont
 
 So, once we have the observed contrast matrix $L$, the covariance matrix between contrasts can be given by $\Sigma^*=C'\Sigma C$ where $\Sigma$ is the data covariance matrix. 
 
-We know our assumptions hold if $\Sigma^*$ has equal values on the principal diagonal and $0$ on the off-diagonal, because the diagonal elements are the variances of the individual orthonormal contrasts and the off-diagonals are the covariances. This is exactly the assumption of sphericity, and occurs when $\Sigma^*$ is proportional to the identity matrix. In addition, we can see where compound symmetry comes from. When our original data covariance matrix $\Sigma$ has equality between all off-diagonal elements and equality between elements on the principal diagonal, this is compound symmetry, and implies $\Sigma^* \propto \mathbf{I}$. Thus, compound symmetry is sufficient for sphericity, although sphericity does not require compound symmetry.
+We know our assumptions hold if $\Sigma^ * $ has equal values on the principal diagonal and $0$ on the off-diagonal, because the diagonal elements are the variances of the individual orthonormal contrasts and the off-diagonals are the covariances. This is exactly the assumption of sphericity, and occurs when $\Sigma^ * $ is proportional to the identity matrix. In addition, we can see where compound symmetry comes from. When our original data covariance matrix $\Sigma$ has equality between all off-diagonal elements and equality between elements on the principal diagonal, this is compound symmetry, and implies $\Sigma^ * \propto \mathbf{I}$. Thus, compound symmetry is sufficient for sphericity, although sphericity does not require compound symmetry.
 
-We can even see where the term "sphericity" comes from, although I don't understand it much. $\mathbf{C}$ is a $k \cdot (k-1)$ matrix that projects our data covariance matrix into the $k-1$-dimensional contrast space. When this resulting projection $\Sigma^*$ is geometrically spherical, it has equal elements on the diagonal and $0$ on the off-diagonal.
+We can even see where the term "sphericity" comes from, although I don't understand it much. $\mathbf{C}$ is a $k \cdot (k-1)$ matrix that projects our data covariance matrix into the $k-1$-dimensional contrast space. When this resulting projection $\Sigma^ * $ is geometrically spherical, it has equal elements on the diagonal and $0$ on the off-diagonal.
 
 ### A quick example
 
@@ -97,9 +97,9 @@ $$\Psi_1 = \left(\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}, 0\right)$$
 
 $$\Psi_2 = \left(-\frac{1}{\sqrt{6}}, -\frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}\right)$$
 
-By performing the operation $\Sigma^*=C'\Sigma C$ where $\Sigma$, we obtain:
+By performing the operation $\Sigma^*=C'\Sigma C$ where $\Sigma$ is the data covariance matrix, we obtain:
 
-$$ \Sigma^*=
+$$ \Sigma^ * =
 \begin{array}{cc}
 0.4583 & -0.3127 \\
 -0.3127 & 0.3750
