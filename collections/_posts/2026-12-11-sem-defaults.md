@@ -1,8 +1,8 @@
 ---
 layout: post
-title: A comparison of factor analysis defaults between lavaan and Mplus
+title: Factor analysis defaults in lavaan and Mplus
 date: 2026-12-11
-summary: Temp
+summary: A comparison between two statistical software applications.
 categories: coding lavaan mplus
 ---
 
@@ -39,7 +39,7 @@ Both of these declarations are extremely bare-bones: No mean structure or varian
 
 The Mplus defaults are listed in the Mplus user manual (Muthén & Muthén, 2017). The lavaan defaults can be obtained by running `lavOptions()`, which prints all default settings for the basic lavaan call. In lavaan, you can either run a model with the basic lavaan call `lavaan()`, or you can run it with a more high-level command such as `sem()` or `cfa()`. I always use `lavaan()` because it gives me more control over the exact settings my model is choosing. So, the defaults I list will all correspond to the `lavaan()` call. They may be quite different with `sem()` or `cfa()`. 
 
-Here is a table of some relevant defaults for the two software:
+Here is a table of some relevant defaults for the two programs:
 
 |   Option    | Mplus default | How to change (Mplus) | lavaan default | How to change (lavaan call) |
 | -------- | ------- | ------- | ------- | ------- |
@@ -56,7 +56,7 @@ Here is a table of some relevant defaults for the two software:
 | Observed predictor variances | Fixed to sample values | `X1;` | Fixed to sample values | `fixed.x = FALSE` or `X1 ~~ X1` | 
 | Observed predictor covariances | Fixed to sample values | `X1 WITH X2;` | Fixed to sample values | `fixed.x = FALSE` or `X1 ~~ X2` | 
 
-Hopefully, this is helpful! It's important to keep some of these defaults in mind when estimating models. Standard good practice is to manually specify some of this stuff (e.g., list all variances to be estimated), because otherwise differences in default settings may cause you to obtain discrepant results between software. Good luck lavaaning!
+Hopefully, this is helpful! It's important to keep some of these defaults in mind when estimating models. Standard good practice is to manually specify some of this stuff (e.g., list all variances to be estimated), because otherwise differences in default settings may cause you to obtain discrepant results between software applications. Good luck lavaaning!
 
 
 
